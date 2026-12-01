@@ -1,0 +1,5 @@
+import {createRoute} from '@tanstack/react-router';
+import {rootRoute,RouteError} from './__root';
+import {queryClient,rowsQuery} from '../lib/api';
+import {Attendance} from '../components/Attendance';
+export const attendanceRoute=createRoute({getParentRoute:()=>rootRoute,path:'/attendance',errorComponent:RouteError,head:()=>({meta:[{title:'Attendance | Tanga Technical School'},{name:'description',content:'Attendance for Tanga Technical School'},{property:'og:title',content:'Attendance | Tanga Technical School'},{property:'og:description',content:'Attendance school management'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:()=> <Attendance/>});

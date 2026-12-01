@@ -1,0 +1,6 @@
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {Link} from '@tanstack/react-router';
+import {request,money,type Row} from '../lib/api';
+import {Page} from './ui';
+export const financeQuery={queryKey:['/finance/summary'],queryFn:()=>request<Row[]>('/finance/summary'),staleTime:10000};
+export function Finance(){const {data:rows}=useSuspenseQuery(financeQuery);const received=rows.reduce((s,r)=>s+Number(r.received),0),spent=rows.reduce((s,r)=>s+Number(r.spent),0);return <Page title="Government Funding" subtitle="Elimu Bure · No student billing" actions={<><Link className="button quiet" to="/grants">Grant ledger</Link><Link className="button primary" to="/expenditures">Expenditures</Link></>}><div className="stats finance-stats">{[['Received',received],['Approved expenditure',spent],['Available balance',received-spent]].map(([k,v])=><article className="stat" key={String(k)}><span>{k}</span><strong className="money-stat">{money(v)}</strong></article>)}</div><div className="table-wrap"><table><thead><tr><th>Fund category</th><th>Received</th><th>Spent</th><th>Balance</th></tr></thead><tbody>{rows.map(r=><tr key={r.category}><td>{r.category}</td><td>{money(r.received)}</td><td>{money(r.spent)}</td><td>{money(Number(r.received)-Number(r.spent))}</td></tr>)}</tbody></table></div></Page>;}
